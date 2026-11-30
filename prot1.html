@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Protótipo Visual — Colas & Impressão A4</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #eef1f5;
+      color: #1f2937;
+    }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 24px;
+      max-width: 1150px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .painel {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .categorias {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .aba {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .aba.ativa {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .teclado-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-simbolo {
+      padding: 12px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f1f5f9;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      resize: vertical;
+      font-size: 14px;
+    }
+
+    /* Folha A4 simulada */
+    .folha-a4 {
+      width: 100%;
+      aspect-ratio: 210 / 297;
+      background: #ffffff;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .bloco-cola {
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    .formula-fake {
+      font-weight: bold;
+      font-size: 13px;
+      text-align: center;
+      background: #f8fafc;
+      padding: 6px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 850px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <section class="painel">
+      <h2>Editor de Fórmula &amp; Cola</h2>
+
+      <div class="categorias">
+        <span class="aba ativa">Álgebra</span>
+        <span class="aba">Funções</span>
+        <span class="aba">Geometria</span>
+        <span class="aba">Cálculo</span>
+      </div>
+
+      <div class="teclado-grid">
+        <button class="btn-simbolo" type="button">a / b</button>
+        <button class="btn-simbolo" type="button">x²</button>
+        <button class="btn-simbolo" type="button">√x</button>
+        <button class="btn-simbolo" type="button">log</button>
+        <button class="btn-simbolo" type="button">sen θ</button>
+        <button class="btn-simbolo" type="button">lim</button>
+        <button class="btn-simbolo" type="button">∫ dx</button>
+        <button class="btn-simbolo" type="button">≠ / ≈</button>
+      </div>
+
+      <textarea placeholder="Escreva aqui a regra, condição de existência ou dica de prova..."></textarea>
+    </section>
+
+    <section class="painel">
+      <h2>Prévia A4 (Exemplo: 4 por folha)</h2>
+      <div class="folha-a4">
+        <div class="bloco-cola">
+          <div class="formula-fake">Δ = b² - 4ac</div>
+          <span>Usar para analisar raízes reais.</span>
+        </div>
+        <div class="bloco-cola">
+          <div class="formula-fake">log_a(b·c) = log_a(b) + log_a(c)</div>
+          <span>Exige base &gt; 0, base ≠ 1 e logaritmando &gt; 0.</span>
+        </div>
+        <div class="bloco-cola">
+          <div class="formula-fake">sen²(x) + cos²(x) = 1</div>
+          <span>Relação fundamental na circunferência.</span>
+        </div>
+        <div class="bloco-cola">
+          <div class="formula-fake">V = (Ab · h) / 3</div>
+          <span>Volume de pirâmide ou cone.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
