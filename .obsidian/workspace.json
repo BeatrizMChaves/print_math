@@ -204,10 +204,11 @@
       "templates:Inserir modelo": false,
       "command-palette:Abrir paleta de comandos": false,
       "bases:Criar nova base": false,
-      "vscode-editor:Create Code File": false
+      "vscode-editor:Create Code File": false,
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "1dc5aaf265eb2290",
+  "active": "c75ec8f118ccc660",
   "lastOpenFiles": [
     "Teoria/HTML_and_CSS_design_and_build_websites.pdf",
     "Teoria/Anotações HTML and CSS.md"
