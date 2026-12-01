@@ -1,0 +1,253 @@
+/* Cole dentro da sua tag <style> */
+:root {
+  --bg-tela: #e9eff4;
+  --branco: #ffffff;
+  --texto-principal: #1e293b;
+  --texto-secundario: #475569;
+  --borda-suave: #d5dfe8;
+  --destaque-escuro: #1e293b;
+  --verde-selo: #1b6b63;
+  --sombra-card: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+body {
+  margin: 0;
+  background: var(--bg-tela);
+  color: var(--texto-principal);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topo-home {
+  padding: 18px 24px 0;
+}
+
+.topo-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.marca-topo {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1.5px dashed #334155;
+  background: #dbe4ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.menu-topo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.menu-topo a,
+.link-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-topo a.link-ativo {
+  background: #dce5ed;
+  color: #0f172a;
+}
+
+.container-home {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+}
+
+.cabecalho-home h1 {
+  margin: 0 0 8px;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.cabecalho-home p {
+  margin: 0 0 32px;
+  font-size: 16px;
+  color: var(--texto-secundario);
+}
+
+.titulo-secao {
+  margin: 0 0 16px;
+  font-size: 20px;
+  color: #0f172a;
+}
+
+.espaco-secao {
+  margin-top: 34px;
+}
+
+.grid-a4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card-modo {
+  position: relative;
+  text-align: left;
+  background: var(--branco);
+  border: 1px solid var(--borda-suave);
+  border-radius: 12px;
+  padding: 22px 18px;
+  box-shadow: var(--sombra-card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card-modo:hover {
+  transform: translateY(-2px);
+  border-color: #94a3b8;
+}
+
+.card-modo.selecionado-home {
+  border: 2px solid var(--destaque-escuro);
+}
+
+.selo-recomendado {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--verde-selo);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.icone-a4 {
+  width: 68px;
+  height: 86px;
+  border: 2px solid #1e293b;
+  border-radius: 6px;
+  padding: 16px 8px 8px;
+  margin: 6px auto 12px;
+  position: relative;
+  background: #ffffff;
+}
+
+.icone-a4::before {
+  content: "A4";
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.mini-bloco {
+  width: 100%;
+  height: 100%;
+  background: #dce5ed;
+  border-radius: 3px;
+}
+
+.mini-grade-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  height: 100%;
+}
+
+.mini-grade-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  height: 100%;
+}
+
+.mini-bloco.estendido {
+  border-bottom: 4px solid #1e293b;
+}
+
+.card-modo strong {
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.card-modo span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--texto-secundario);
+}
+
+.grid-avulsa {
+  max-width: 540px;
+}
+
+.card-avulsa {
+  width: 100%;
+  text-align: left;
+  background: var(--branco);
+  border: 1px solid var(--borda-suave);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--sombra-card);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icone-svg {
+  min-width: 44px;
+  height: 36px;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.texto-avulsa strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: #0f172a;
+}
+
+.texto-avulsa span {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+@media (max-width: 900px) {
+  .grid-a4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .grid-a4 {
+    grid-template-columns: 1fr;
+  }
+}
