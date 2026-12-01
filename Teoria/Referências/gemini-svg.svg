@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" width="700" height="220">
+  <style>
+    .bg { fill: #17151c; }
+    .border-outer { fill: none; stroke: #8c6d46; stroke-width: 4; }
+    .border-inner { fill: none; stroke: #4d3a23; stroke-width: 2; }
+    .grass-top { fill: #5c9e31; }
+    .grass-lip { fill: #457a22; }
+    .dirt { fill: #7a5436; }
+    .dirt-dark { fill: #5c3e26; }
+    .title { fill: #f7e967; font: bold 18px monospace; letter-spacing: 1px; }
+    .text { fill: #e6e1d6; font: 14px monospace; }
+    .xp-track { fill: #26232d; stroke: #555063; stroke-width: 2; }
+    .xp-fill { fill: #80ff20; }
+    .cursor {
+      fill: #80ff20;
+      animation: piscar 1.2s steps(1, end) infinite;
+    }
+    @keyframes piscar {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+  </style>
+
+  
+  <rect class="bg" x="4" y="4" width="692" height="212" rx="4" />
+  <rect class="border-outer" x="6" y="6" width="688" height="208" />
+  <rect class="border-inner" x="12" y="12" width="676" height="196" />
+
+  
+  <g transform="translate(612, 26)">
+    <rect class="grass-top" x="0" y="0" width="48" height="12" />
+    <rect class="grass-lip" x="0" y="12" width="12" height="8" />
+    <rect class="grass-lip" x="24" y="12" width="12" height="6" />
+    <rect class="dirt" x="0" y="12" width="48" height="36" />
+    <rect class="dirt-dark" x="12" y="24" width="10" height="10" />
+    <rect class="dirt-dark" x="32" y="32" width="10" height="10" />
+    <rect x="0" y="0" width="48" height="48" fill="none" stroke="#17151c" stroke-width="2" />
+  </g>
+
+  
+  <text class="title" x="28" y="46">/SPAWN @ PERFIL_DEV</text>
+  <text class="text" x="28" y="84">BIOMA: LOGICA, ALGORITMOS E PYTHON</text>
+  <text class="text" x="28" y="114">CONSTRUINDO: JOGO DE 21 + ORGANIZACAO</text>
+  <text class="text" x="28" y="144">MODO: APRENDIZADO CONSTANTE</text>
+
+  
+  <rect class="xp-track" x="28" y="168" width="420" height="14" />
+  <rect class="xp-fill" x="30" y="170" width="250" height="10" />
+  <text class="text" x="462" y="180">LVL 01</text>
+  <rect class="cursor" x="524" y="168" width="10" height="14" />
+</svg>

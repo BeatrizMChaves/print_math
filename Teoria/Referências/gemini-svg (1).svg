@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" width="700" height="210">
+  <style>
+    .shell { fill: #23272e; stroke: #4b5263; stroke-width: 2; }
+    .label { fill: #f5f2eb; stroke: #23272e; stroke-width: 1.5; }
+    .stripe { fill: #e06c75; }
+    .stripe2 { fill: #e5c07b; }
+    .title { fill: #1e222a; font: bold 17px monospace; }
+    .meta { fill: #3e4451; font: 13px monospace; }
+    .led {
+      fill: #61afef;
+      animation: pulsar 2.6s ease-in-out infinite;
+    }
+    @keyframes pulsar {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <rect class="shell" x="1" y="1" width="698" height="208" rx="12" />
+  <rect class="label" x="28" y="24" width="644" height="156" rx="4" />
+  <rect class="stripe" x="28" y="24" width="644" height="10" rx="2" />
+  <rect class="stripe2" x="28" y="34" width="644" height="6" />
+
+  <circle class="led" cx="56" cy="68" r="6" />
+  <text class="title" x="74" y="73">DISCO DE ESTUDOS // PERFIL</text>
+  <text class="meta" x="50" y="112">MODULO: LOGICA, ALGORITMOS E PYTHON</text>
+  <text class="meta" x="50" y="138">STATUS: CONSTRUINDO PROJETOS E REPERTORIO</text>
+  <text class="meta" x="50" y="164">NOTA: FEITO A MAO NO VS CODE</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" width="700" height="220">
+  <style>
+    .bg { fill: #44f8c5; stroke: #234c86; stroke-width: 2; }
+    .title { fill: #073c79; font: bold 24px monospace; }
+    .line { fill: #000000; font: 18px monospace; }
+    .scan {
+      fill: #1823f2;
+      opacity: 0.16;
+      animation: descer 4s linear infinite;
+    }
+    @keyframes descer {
+      0% { transform: translateY(-24px); }
+      100% { transform: translateY(220px); }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="698" height="218" rx="10" />
+  <text class="title" x="24" y="42">&gt; perfil_ativo.sh</text>
+  <text class="line" x="24" y="82">foco: logica, python e organizacao de codigo</text>
+  <text class="line" x="24" y="114">projeto em evolucao: jogo de 21 em python</text>
+  <text class="line" x="24" y="146">estilo: aprendizado constante e clareza</text>
+
+  <rect class="scan" x="2" y="0" width="696" height="24" />
+</svg>

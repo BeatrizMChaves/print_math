@@ -4,5 +4,3 @@
 - Melhorar o layout e imprementar simbolos / imagens que facilitem o uso das ferramentas (tornar mais intuitivo)
 
 ![Layout ideia](Imagens%20e%20Referencias/ref1layout.png)
-
-
