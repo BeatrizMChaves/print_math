@@ -363,38 +363,47 @@ button.primaria:hover {
 }
 
 .folha-a4 {
+  width: 100%;
+  max-width: 210mm;
+  aspect-ratio: 210 / 297;
+  margin: 0 auto;
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 16px;
-  min-height: 420px;
+  border-radius: 6px;
+  padding: 12mm;
+  box-sizing: border-box;
   display: grid;
-  gap: 14px;
+  gap: 8mm;
 }
 
 .folha-a4.modo-a4-1 {
   grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
 }
 
 .folha-a4.modo-a4-2 {
   grid-template-columns: 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
 .folha-a4.modo-a4-4 {
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
 .folha-a4.modo-a4-livre {
+  aspect-ratio: auto;
+  min-height: 297mm;
   grid-template-columns: 1fr;
-  grid-auto-rows: minmax(160px, auto);
+  grid-auto-rows: minmax(65mm, auto);
 }
 
 .bloco {
   border: 1.5px dashed #94a3b8;
   border-radius: 8px;
-  padding: 14px;
+  padding: 12px;
+  min-height: 0;
+  overflow: hidden;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -406,6 +415,11 @@ button.primaria:hover {
 .bloco.selecionado {
   border: 2px solid var(--destaque-escuro);
   background: #ffffff;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
 }
 
 .formula-box {
@@ -437,17 +451,48 @@ button.primaria:hover {
   body {
     background: #ffffff;
   }
+
+  .container {
+    max-width: none;
+    margin: 0;
+  }
+
   .no-print {
     display: none !important;
   }
+
   .card {
     border: none;
     box-shadow: none;
     padding: 0;
     margin: 0;
+    background: transparent;
   }
+
   .folha-a4 {
-    border: none;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    height: 277mm; /* 297mm da A4 menos 20mm de margens @page */
     padding: 0;
+    border: none;
+    border-radius: 0;
+    gap: 6mm;
+  }
+
+  .folha-a4.modo-a4-livre {
+    height: auto;
+    min-height: 277mm;
+  }
+
+  .bloco {
+    border: 1px solid #1e293b;
+    background: #ffffff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .bloco.selecionado {
+    border: 1.5px solid #0f172a;
   }
 }
