@@ -9,38 +9,82 @@
 <body>
   <div class="container">
     <!-- TELA 1: HOME -->
-    <section id="tela-home" class="card">
+    <section id="tela-home">
+  <header class="topo-home">
+    <div class="topo-container">
+      <div class="marca-topo" aria-hidden="true">
+        <span>MM</span>
+      </div>
+      <nav class="menu-topo" aria-label="Navegação principal">
+        <a href="#tela-home" class="link-ativo">Home</a>
+        <button type="button" class="link-btn" onclick="abrirRascunhoRapido()">Meus Rascunhos</button>
+        <button type="button" class="link-btn" onclick="alert('Escolha um formato A4 para imprimir/PDF ou 1 bloco solto em SVG.')">Ajuda</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-home">
+    <div class="cabecalho-home">
       <h1>Print Math</h1>
-      <p>Escolha como deseja montar suas fórmulas e anotações:</p>
+      <p>Crie, organize e imprima suas fórmulas e anotações.</p>
+    </div>
 
-      <h3>Folha A4 (Impressão / PDF)</h3>
-      <div class="grid-opcoes">
-        <button class="btn-modo" type="button" onclick="abrirModo('a4-1')">
-          <strong>1 bloco por folha</strong>
-          <span>Mais espaço para fórmula e explicação detalhada.</span>
-        </button>
-        <button class="btn-modo" type="button" onclick="abrirModo('a4-2')">
-          <strong>2 blocos por folha</strong>
-          <span>Dois blocos dividindo a folha A4.</span>
-        </button>
-        <button class="btn-modo" type="button" onclick="abrirModo('a4-4')">
-          <strong>4 blocos por folha</strong>
-          <span>Grade 2x2 ideal para colas compactas.</span>
-        </button>
-        <button class="btn-modo" type="button" onclick="abrirModo('a4-livre')">
-          <strong>Bloco livre / estendido</strong>
-          <span>Para conteúdos longos que passam de uma folha.</span>
-        </button>
-      </div>
+    <h2 class="titulo-secao">Folha A4 (Impressão / PDF)</h2>
+    <div class="grid-a4">
+      <button type="button" class="card-modo" onclick="abrirModo('a4-1')">
+        <div class="icone-a4">
+          <div class="mini-bloco unico"></div>
+        </div>
+        <strong>1 bloco por folha</strong>
+        <span>Mais espaço para fórmula e explicação detalhada.</span>
+      </button>
 
-      <h3 style="margin-top: 20px;">Imagem avulsa</h3>
-      <div class="grid-opcoes">
-        <button class="btn-modo" type="button" onclick="abrirModo('imagem-1')">
+      <button type="button" class="card-modo selecionado-home" onclick="abrirModo('a4-2')">
+        <span class="selo-recomendado">Recomendado</span>
+        <div class="icone-a4">
+          <div class="mini-grade-2">
+            <div class="mini-bloco"></div>
+            <div class="mini-bloco"></div>
+          </div>
+        </div>
+        <strong>2 blocos por folha</strong>
+        <span>Dois blocos dividindo a folha A4 verticalmente.</span>
+      </button>
+
+      <button type="button" class="card-modo" onclick="abrirModo('a4-4')">
+        <div class="icone-a4">
+          <div class="mini-grade-4">
+            <div class="mini-bloco"></div>
+            <div class="mini-bloco"></div>
+            <div class="mini-bloco"></div>
+            <div class="mini-bloco"></div>
+          </div>
+        </div>
+        <strong>4 blocos por folha</strong>
+        <span>Grade 2x2 ideal para colas e resumos compactos.</span>
+      </button>
+
+      <button type="button" class="card-modo" onclick="abrirModo('a4-livre')">
+        <div class="icone-a4">
+          <div class="mini-bloco estendido"></div>
+        </div>
+        <strong>Bloco livre / estendido</strong>
+        <span>Para conteúdos longos que passam de uma folha.</span>
+      </button>
+    </div>
+
+    <h2 class="titulo-secao espaco-secao">Imagem avulsa</h2>
+    <div class="grid-avulsa">
+      <button type="button" class="card-avulsa" onclick="abrirModo('imagem-1')">
+        <div class="icone-svg" aria-hidden="true">&lt;/&gt;</div>
+        <div class="texto-avulsa">
           <strong>1 bloco solto (SVG)</strong>
-          <span>Foco em salvar um único bloco como arquivo de imagem.</span>
-        </button>
-      </div>
-    </section>
+          <span>Foco em salvar um único bloco como arquivo de imagem SVG avulso.</span>
+        </div>
+      </button>
+    </div>
+  </main>
+</section>
 
     <!-- TELA 2: EDIÇÃO + PRÉVIA -->
     <section id="tela-edicao" class="oculto">
