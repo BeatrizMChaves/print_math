@@ -16,7 +16,7 @@
         <span>MM</span>
       </div>
       <nav class="menu-topo" aria-label="Navegação principal">
-        <a href="#tela-home" class="link-ativo">Home</a>
+        <button type="button" class="link-btn link-ativo" onclick="voltarHome()">Home</button>
         <button type="button" class="link-btn" onclick="abrirRascunhoRapido()">Meus Rascunhos</button>
         <button type="button" class="link-btn" onclick="alert('Escolha um formato A4 para imprimir/PDF ou 1 bloco solto em SVG.')">Ajuda</button>
       </nav>
@@ -163,12 +163,36 @@
       modoAtual = modo;
       indiceSelecionado = 0;
       const qtd = QTD_BLOCOS[modo] || 2;
+      const chaveRascunho = "printmath_rascunho_" + modo;
+      const salvoBruto = localStorage.getItem(chaveRascunho);
+
       blocos = Array.from({ length: qtd }, (_, i) => criarBlocoPadrao(i));
+      let carregouRascunho = false;
+
+      if (salvoBruto) {
+        try {
+          const dadosSalvos = JSON.parse(salvoBruto);
+          if (Array.isArray(dadosSalvos) && dadosSalvos.length > 0) {
+            blocos = Array.from({ length: qtd }, (_, i) => {
+              const item = dadosSalvos[i] || {};
+              return {
+                formula: typeof item.formula === "string" ? item.formula : `Fórmula ${i + 1}`,
+                nota: typeof item.nota === "string" ? item.nota : ""
+              };
+            });
+            carregouRascunho = true;
+          }
+        } catch (erro) {
+          console.warn("Rascunho inválido ignorado:", erro);
+        }
+      }
 
       document.getElementById("tela-home").classList.add("oculto");
       document.getElementById("tela-edicao").classList.remove("oculto");
       document.getElementById("painel-finalizar").classList.add("oculto");
-      document.getElementById("msg-status").textContent = "";
+      document.getElementById("msg-status").textContent = carregouRascunho
+        ? "Rascunho salvo carregado."
+        : "";
       document.getElementById("titulo-modo").textContent = `Modo: ${modo.toUpperCase()}`;
 
       renderAbas();
@@ -180,6 +204,39 @@
     function voltarHome() {
       document.getElementById("tela-edicao").classList.add("oculto");
       document.getElementById("tela-home").classList.remove("oculto");
+    }
+
+    function abrirRascunhoRapido() {
+      const modosComRascunho = Object.keys(QTD_BLOCOS).filter((m) =>
+        localStorage.getItem("printmath_rascunho_" + m)
+      );
+
+      if (modosComRascunho.length === 0) {
+        alert("Nenhum rascunho salvo ainda neste navegador.");
+        return;
+      }
+
+      const modoEscolhido = modosComRascunho[0];
+      const dadosSalvos = JSON.parse(
+        localStorage.getItem("printmath_rascunho_" + modoEscolhido)
+      );
+
+      modoAtual = modoEscolhido;
+      indiceSelecionado = 0;
+      blocos = Array.isArray(dadosSalvos) && dadosSalvos.length
+        ? dadosSalvos
+        : Array.from({ length: QTD_BLOCOS[modoAtual] || 2 }, (_, i) => criarBlocoPadrao(i));
+
+      document.getElementById("tela-home").classList.add("oculto");
+      document.getElementById("tela-edicao").classList.remove("oculto");
+      document.getElementById("painel-finalizar").classList.add("oculto");
+      document.getElementById("titulo-modo").textContent = `Modo: ${modoAtual.toUpperCase()}`;
+      document.getElementById("msg-status").textContent = "Rascunho carregado.";
+
+      renderAbas();
+      renderTeclado();
+      carregarEditor();
+      renderPrevia();
     }
 
     function resetarBlocos() {
