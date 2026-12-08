@@ -295,7 +295,7 @@ button:hover {
 
 button.primaria {
   background: var(--destaque-escuro);
-  color: #ffffff;
+  color: var(--branco);
   border-color: var(--destaque-escuro);
 }
 
@@ -406,7 +406,7 @@ button.primaria:hover {
 
 .bloco.selecionado {
   border: 2px solid var(--destaque-escuro);
-  background: #ffffff;
+  background: var(--branco);
 }
 
 @page {
@@ -422,27 +422,20 @@ button.primaria:hover {
   line-height: 1.2;
   margin: 0;
   padding-bottom: 4px;
-  border-bottom: 1px solid #cbd5e1;
+  border-bottom: 1px solid var(--borda-input);
   align-self: start;
 }
 
 .formula-box {
   font-size: 20px;
   font-weight: bold;
-  color: #0f172a;
+  color: var(--texto-titulo);
 }
 
 .nota-box {
   font-size: 13px;
   color: var(--texto-secundario);
   white-space: pre-wrap;
-}
-
-.status-msg {
-  margin: 10px 0 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--verde-selo);
 }
 
 @media (max-width: 900px) {
@@ -453,7 +446,7 @@ button.primaria:hover {
 
 @media print {
   body {
-    background: #ffffff;
+    background: var(--branco);
   }
 
   .container {
@@ -489,13 +482,13 @@ button.primaria:hover {
   }
 
   .bloco {
-    border: 1px solid #1e293b;
-    background: #ffffff;
+    border: 1px solid var(--destaque-escuro);
+    background: var(--branco);
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
   .bloco.selecionado {
-    border: 1.5px solid #0f172a;
+    border: 1.5px solid var(--texto-titulo);
   }
 }
