@@ -8,7 +8,7 @@ const QTD_BLOCOS = {
     "a4-1": 1,
     "a4-2": 2,
     "a4-4": 4,
-    "a4-livre": 2,
+    "a4-livre": 3,
     "imagem-1": 1
 };
 
@@ -189,6 +189,7 @@ function renderTeclado() {
 
 function carregarEditor() {
     document.getElementById("num-bloco").textContent = indiceSelecionado + 1;
+    document.getElementById("campo-titulo").value = blocos[indiceSelecionado].titulo;
     document.getElementById("campo-formula").value = blocos[indiceSelecionado].formula;
     document.getElementById("campo-nota").value = blocos[indiceSelecionado].nota;
 }
@@ -200,14 +201,29 @@ document.addEventListener("input", e => {
     } else if (e.target.id === "campo-nota") {
     blocos[indiceSelecionado].nota = e.target.value;
     renderPrevia();
+    } else if (e.target.id === "campo-titulo") {
+    blocos[indiceSelecionado].titulo = e.target.value;
+    renderPrevia();
     }
+    
 });
+
+let tituloFolha = "";
 
 function renderPrevia() {
     const area = document.getElementById("area-previa");
     area.className = "folha-a4 " + (modoAtual === "imagem-1" ? "modo-a4-1" : "modo-" + modoAtual);
     area.innerHTML = "";
 
+    // 1. Título no topo da folha A4
+    if (modoAtual !== "imagem-1") {
+        const cabecalhoFolha = document.createElement("div");
+        cabecalhoFolha.className = "titulo-folha-a4";
+        cabecalhoFolha.textContent = tituloFolha || "Título da Folha";
+        area.appendChild(cabecalhoFolha);
+    }
+
+    // 2. Renderizar blocos
     blocos.forEach((b, idx) => {
     const div = document.createElement("div");
     div.className = "bloco" + (idx === indiceSelecionado ? " selecionado" : "");

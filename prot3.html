@@ -13,12 +13,9 @@
     <section id="tela-home">
   <header class="topo-home">
     <div class="topo-container">
-      <div class="marca-topo" aria-hidden="true">
-        <span>MM</span>
-      </div>
       <nav class="menu-topo" aria-label="Navegação principal">
         <button type="button" class="link-btn link-ativo" onclick="voltarHome()">Home</button>
-        <button type="button" class="link-btn" onclick="abrirRascunhoRapido()">Meus Rascunhos</button>
+        <button type="button" class="link-btn" onclick="abrirRascunhoRapido()">Histórico / Rascunhos</button>
         <button type="button" class="link-btn" onclick="alert('Escolha um formato A4 para imprimir/PDF ou 1 bloco solto em SVG.')">Ajuda</button>
       </nav>
     </div>
@@ -41,7 +38,6 @@
       </button>
 
       <button type="button" class="card-modo selecionado-home" onclick="abrirModo('a4-2')">
-        <span class="selo-recomendado">Recomendado</span>
         <div class="icone-a4">
           <div class="mini-grade-2">
             <div class="mini-bloco"></div>
@@ -120,6 +116,9 @@
 
           <div class="abas" id="abas-categorias"></div>
           <div class="teclado" id="teclado-botoes"></div>
+
+          <label for="campo-titulo"><strong>Título / Tema:</strong></label>
+          <input id="campo-titulo" class="input-formula" type="text" placeholder="Ex.: Funções Matemáticas">
 
           <label for="campo-formula"><strong>Fórmula / Expressão:</strong></label>
           <input id="campo-formula" class="input-formula" type="text" placeholder="Ex.: Δ = b² - 4ac">
