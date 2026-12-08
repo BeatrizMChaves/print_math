@@ -16,6 +16,7 @@ let modoAtual = "a4-2";
 let categoriaAtiva = "Álgebra";
 let indiceSelecionado = 0;
 let blocos = [];
+let tituloFolha = "";
 
 function criarBlocoPadrao(i) {
     return { formula: `Fórmula ${i + 1}`, nota: "Clique para editar a fórmula e a anotação." };
@@ -29,24 +30,30 @@ function abrirModo(modo) {
     const salvoBruto = localStorage.getItem(chaveRascunho);
 
     blocos = Array.from({ length: qtd }, (_, i) => criarBlocoPadrao(i));
+    tituloFolha = "";
     let carregouRascunho = false;
 
     if (salvoBruto) {
-    try {
-        const dadosSalvos = JSON.parse(salvoBruto);
-        if (Array.isArray(dadosSalvos) && dadosSalvos.length > 0) {
-        blocos = Array.from({ length: qtd }, (_, i) => {
-            const item = dadosSalvos[i] || {};
-            return {
-            formula: typeof item.formula === "string" ? item.formula : `Fórmula ${i + 1}`,
-            nota: typeof item.nota === "string" ? item.nota : ""
-            };
-        });
-        carregouRascunho = true;
+        try {
+            const dadosSalvos = JSON.parse(salvoBruto);
+            const listaBlocos = Array.isArray(dadosSalvos) ? dadosSalvos : dadosSalvos?.blocos;
+
+            if (Array.isArray(listaBlocos) && listaBlocos.length > 0) {
+                blocos = Array.from({ length: qtd }, (_, i) => {
+                    const item = listaBlocos[i] || {};
+                    return {
+                        formula: typeof item.formula === "string" ? item.formula : `Fórmula ${i + 1}`,
+                        nota: typeof item.nota === "string" ? item.nota : ""
+                    };
+                });
+                if (!Array.isArray(dadosSalvos) && typeof dadosSalvos?.tituloFolha === "string") {
+                    tituloFolha = dadosSalvos.tituloFolha;
+                }
+                carregouRascunho = true;
+            }
+        } catch (erro) {
+            console.warn("Rascunho inválido ignorado:", erro);
         }
-    } catch (erro) {
-        console.warn("Rascunho inválido ignorado:", erro);
-    }
     }
 
     document.getElementById("tela-home").classList.add("oculto");
@@ -70,24 +77,28 @@ function voltarHome() {
 
 function abrirRascunhoRapido() {
     const modosComRascunho = Object.keys(QTD_BLOCOS).filter((m) =>
-    localStorage.getItem("printmath_rascunho_" + m)
+        localStorage.getItem("printmath_rascunho_" + m)
     );
 
     if (modosComRascunho.length === 0) {
-    alert("Nenhum rascunho salvo ainda neste navegador.");
-    return;
+        alert("Nenhum rascunho salvo ainda neste navegador.");
+        return;
     }
 
     const modoEscolhido = modosComRascunho[0];
     const dadosSalvos = JSON.parse(
-    localStorage.getItem("printmath_rascunho_" + modoEscolhido)
+        localStorage.getItem("printmath_rascunho_" + modoEscolhido)
     );
+    const listaBlocos = Array.isArray(dadosSalvos) ? dadosSalvos : dadosSalvos?.blocos;
 
     modoAtual = modoEscolhido;
     indiceSelecionado = 0;
-    blocos = Array.isArray(dadosSalvos) && dadosSalvos.length
-    ? dadosSalvos
-    : Array.from({ length: QTD_BLOCOS[modoAtual] || 2 }, (_, i) => criarBlocoPadrao(i));
+    tituloFolha = !Array.isArray(dadosSalvos) && typeof dadosSalvos?.tituloFolha === "string"
+        ? dadosSalvos.tituloFolha
+        : "";
+    blocos = Array.isArray(listaBlocos) && listaBlocos.length
+        ? listaBlocos
+        : Array.from({ length: QTD_BLOCOS[modoAtual] || 2 }, (_, i) => criarBlocoPadrao(i));
 
     document.getElementById("tela-home").classList.add("oculto");
     document.getElementById("tela-edicao").classList.remove("oculto");
@@ -110,7 +121,10 @@ function resetarBlocos() {
 }
 
 function salvarRascunho() {
-    localStorage.setItem("printmath_rascunho_" + modoAtual, JSON.stringify(blocos));
+    localStorage.setItem(
+        "printmath_rascunho_" + modoAtual,
+        JSON.stringify({ tituloFolha, blocos })
+    );
     document.getElementById("msg-status").textContent = "Rascunho salvo neste navegador.";
 }
 
@@ -189,26 +203,24 @@ function renderTeclado() {
 
 function carregarEditor() {
     document.getElementById("num-bloco").textContent = indiceSelecionado + 1;
-    document.getElementById("campo-titulo").value = blocos[indiceSelecionado].titulo;
+    document.getElementById("campo-titulo").value = tituloFolha;
     document.getElementById("campo-formula").value = blocos[indiceSelecionado].formula;
     document.getElementById("campo-nota").value = blocos[indiceSelecionado].nota;
 }
 
 document.addEventListener("input", e => {
-    if (e.target.id === "campo-formula") {
+  if (e.target.id === "campo-titulo") {
+    tituloFolha = e.target.value;
+    renderPrevia();
+  } else if (e.target.id === "campo-formula") {
     blocos[indiceSelecionado].formula = e.target.value;
     renderPrevia();
-    } else if (e.target.id === "campo-nota") {
+  } else if (e.target.id === "campo-nota") {
     blocos[indiceSelecionado].nota = e.target.value;
     renderPrevia();
-    } else if (e.target.id === "campo-titulo") {
-    blocos[indiceSelecionado].titulo = e.target.value;
-    renderPrevia();
-    }
+  }
     
 });
-
-let tituloFolha = "";
 
 function renderPrevia() {
     const area = document.getElementById("area-previa");
