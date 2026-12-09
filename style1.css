@@ -40,9 +40,8 @@ body { /*Define as Regras do Corpo da Página */
   gap: 18px;
 }
 
-.menu-topo a,
-.link-btn { /*Estiliza cada Botão Menu Cabeçalho */
-  background: transparent;
+.menu-topo .link-btn { /*Estiliza cada Botão Menu Cabeçalho */
+  background: none;
   border: none;
   padding: 8px 12px;
   border-radius: 8px;
@@ -53,12 +52,13 @@ body { /*Define as Regras do Corpo da Página */
   cursor: pointer;
 }
 
-.menu-topo a.link-ativo {
+/*OBS: Caso tivesse virgula entre, os dois seletores abaixo estariam sido lidos separadamente */
+.menu-topo .link-ativo { /*Estiliza Botão Home, config como link-ativo no html dentro de menu-topo */
   background: var(--superficie-suave);
   color: var(--texto-titulo);
 }
 
-.container-home {
+.container-home { /* Área que engloba todo o conteúdo principal da página inicial */
   max-width: 1120px;
   margin: 0 auto;
   padding: 24px 24px 48px;
@@ -86,17 +86,17 @@ body { /*Define as Regras do Corpo da Página */
   color: var(--texto-titulo);
 }
 
-.espaco-secao {
+.espaco-secao { /* Container/ Area atrás de "Imagem Avulsa" */
   margin-top: 34px;
 }
 
-.grid-a4 {
+.grid-a4 { /*Area que engloba os cards de modo abaixo dos titulos */
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 
-.card-modo {
+.card-modo { /*Estiliza cada Card de Modo simultaneamente */
   position: relative;
   text-align: left;
   background: var(--branco);
@@ -111,12 +111,12 @@ body { /*Define as Regras do Corpo da Página */
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.card-modo:hover {
-  transform: translateY(-2px);
+.card-modo:hover { /* Movimento dos cards ao passar o mouse*/
+  transform: translateY(-2px); /* Negativo Sobe, Positivo Desce*/
   border-color: var(--texto-secundario);
 }
 
-.icone-a4 {
+.icone-a4 { /* Ícone dos cards de modo (Área da Folha) */
   width: 68px;
   height: 86px;
   border: 2px solid var(--destaque-escuro);
@@ -127,7 +127,7 @@ body { /*Define as Regras do Corpo da Página */
   background: var(--branco);
 }
 
-.icone-a4::before {
+.icone-a4::before { /*Icones A4 Menor (Dentro das folhinhas) */
   content: "A4";
   position: absolute;
   top: 4px;
@@ -137,21 +137,21 @@ body { /*Define as Regras do Corpo da Página */
   color: var(--destaque-escuro);
 }
 
-.mini-bloco {
+.mini-bloco { /* Quadrados Internos dos Icones A4(Bloquinhos) */
   width: 100%;
   height: 100%;
   background: var(--superficie-suave);
   border-radius: 3px;
 }
 
-.mini-grade-2 {
+.mini-grade-2 { /* Grade de 2 colunas para os bloquinhos */
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5px;
   height: 100%;
 }
 
-.mini-grade-4 {
+.mini-grade-4 { /* Grade de 4 linhas e 4 colunas para os bloquinhos */
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
@@ -159,7 +159,7 @@ body { /*Define as Regras do Corpo da Página */
   height: 100%;
 }
 
-.mini-bloco.estendido {
+.mini-bloco.estendido { /* Altera Espessura Escura inferior do Icone A4 do card Bloco Livre */
   border-bottom: 4px solid var(--destaque-escuro);
 }
 
