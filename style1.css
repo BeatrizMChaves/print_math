@@ -1,4 +1,4 @@
-:root {
+:root { /* Tudo que está aqui dentro são variáveis que carregam como valor cores e sombras */
   --bg-tela: #ecf0f4;
   --branco: #ffffff;
   --texto-principal: #323c4b;
@@ -387,6 +387,7 @@ button.primaria:hover {
   aspect-ratio: auto;
   min-height: 297mm;
   grid-template-columns: 1fr;
+  grid-template-rows: auto;
   grid-auto-rows: minmax(65mm, auto);
 }
 
@@ -417,8 +418,8 @@ button.primaria:hover {
 .titulo-folha-a4 {
   grid-column: 1 / -1;
   text-align: center;
-  font-weight: bold;
-  font-size: 14px;
+  font-weight: bold; 
+  font-size: 18px;
   line-height: 1.2;
   margin: 0;
   padding-bottom: 4px;
