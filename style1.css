@@ -112,7 +112,7 @@ body { /*Define as Regras do Corpo da Página */
 }
 
 .card-modo:hover { /* Movimento dos cards ao passar o mouse*/
-  transform: translateY(-2px); /* Negativo Sobe, Positivo Desce*/
+  transform: translateY(-4px); /* Negativo Sobe, Positivo Desce*/
   border-color: var(--texto-secundario);
 }
 
@@ -163,22 +163,22 @@ body { /*Define as Regras do Corpo da Página */
   border-bottom: 4px solid var(--destaque-escuro);
 }
 
-.card-modo strong {
+.card-modo strong { /* Titulo dentro dos cards de modo */
   font-size: 16px;
   color: var(--texto-titulo);
 }
 
-.card-modo span {
+.card-modo span { /* Descrição dentro dos cards de modo */
   font-size: 13px;
   line-height: 1.45;
   color: var(--texto-secundario);
 }
 
-.grid-avulsa {
+.grid-avulsa { /* Container dos cards de modo avulso */
   max-width: 540px;
 }
 
-.card-avulsa {
+.card-avulsa { /* Estiliza Card de Modo Avulso */
   width: 100%;
   text-align: left;
   background: var(--branco);
@@ -190,10 +190,11 @@ body { /*Define as Regras do Corpo da Página */
   display: flex;
   align-items: center;
   gap: 16px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.card-avulsa:hover {
-  transform: translateY(-2px);
+.card-avulsa:hover { /* Movimento dos cards ao passar o mouse*/
+  transform: translateY(-4px);
   border-color: var(--texto-secundario);
 }
 
