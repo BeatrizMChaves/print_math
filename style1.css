@@ -13,6 +13,8 @@
   --sombra-card: 0 6px 18px rgba(15, 23, 42, 0.06);
 }
 
+/* ESTILIZAÇÃO DA HOME (PÁGINA INICIAL) */
+
 body { /*Define as Regras do Corpo da Página */
   margin: 0;
   background: var(--bg-tela);
@@ -198,7 +200,7 @@ body { /*Define as Regras do Corpo da Página */
   border-color: var(--texto-secundario);
 }
 
-.icone-svg {
+.icone-svg { /* Área do Ícone SVG */
   min-width: 44px;
   height: 36px;
   border-radius: 6px;
@@ -211,40 +213,43 @@ body { /*Define as Regras do Corpo da Página */
   justify-content: center;
 }
 
-.texto-avulsa strong {
+.texto-avulsa strong { /* Título dentro dos cards de modo avulso */
   display: block;
   font-size: 16px;
   margin-bottom: 4px;
   color: var(--texto-titulo);
 }
 
-.texto-avulsa span {
+.texto-avulsa span { /* Descrição dentro dos cards de modo avulso */
   font-size: 13px;
   color: var(--texto-secundario);
 }
 
-@media (max-width: 900px) {
+
+@media (max-width: 900px) { /*Muda a posição dos cards na Home para 2 colunas (quando largura da tela for menor que 900px) EX: Tablets ou Janelas Médias */
   .grid-a4 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 540px) { /*Muda a posição dos cards na Home para 1 colunas (quando largura da tela for menor que 540px) EX: Celulares */
   .grid-a4 {
     grid-template-columns: 1fr;
   }
 }
 
-.oculto {
+/* ESTILIZAÇÃO DAS TELAS DE EDIÇÃO E PRÉVIA */
+
+.oculto { /* Chave de Esconder - Tudo o que estiver dentro desta seção será oculto por padrão */
   display: none !important;
 }
 
-.container {
+.container { /* Container principal contendo Áreas de Edição e Prévias */
   max-width: 1120px;
   margin: 0 auto;
 }
 
-.card {
+.card { /* Padronização dos cards / Áreas do Editor e Prévias */
   background: var(--branco);
   border: 1px solid var(--borda-suave);
   border-radius: 12px;
@@ -253,7 +258,7 @@ body { /*Define as Regras do Corpo da Página */
   margin-bottom: 18px;
 }
 
-.barra-acoes {
+.barra-acoes { /* Área Barra de ações no topo do editor */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -262,14 +267,14 @@ body { /*Define as Regras do Corpo da Página */
   margin-top: 18px;
 }
 
-.grupo-btns {
+.grupo-btns { /*Mini containers para botões barra topo editor */
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-button {
+button { /* Estilização dos botões em Geral Barra Topo e Aba Editor input usuário */
   background: var(--branco);
   color: var(--texto-principal);
   border: 1px solid var(--borda-input);
@@ -280,17 +285,17 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+button:hover { /* Estilização dos botões ao passar o mouse */
   background: var(--hover-claro);
 }
 
-button.primaria {
+button.primaria { /* Estilização dos botões primários / Ações principais */
   background: var(--destaque-escuro);
   color: var(--branco);
   border-color: var(--destaque-escuro);
 }
 
-button.primaria:hover {
+button.primaria:hover { /* Estilização dos botões primários ao passar o mouse */
   background: var(--texto-titulo);
 }
 
